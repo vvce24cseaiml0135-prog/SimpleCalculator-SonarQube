@@ -40,7 +40,31 @@ pipeline {
                 }
             }
         }
+        
+stage('Docker Build') {
+    steps {
+        script {
+            dockerImage = docker.build(
+                "chaitrasrinivas2006/simple-calculator:${BUILD_NUMBER}"
+            )
+        }
     }
+}
+
+stage('Docker Hub Push') {
+    steps {
+        script {
+            docker.withRegistry(
+                'https://index.docker.io/v1/',
+                'dockerhub-credentials'
+            ) {
+                dockerImage.push()
+                dockerImage.push('latest')
+            }
+        }
+    }
+}
+
 
     post {
         success {
