@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -8,9 +9,9 @@ pipeline {
     }
 
     stages {
+
         stage('SCM Synchronization') {
             steps {
-                echo 'Fetching source code from GitHub'
                 checkout scm
             }
         }
@@ -34,41 +35,40 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                echo 'Starting SonarQube analysis'
                 withSonarQubeEnv('SonarQube-Local') {
                     bat 'mvn sonar:sonar'
                 }
             }
         }
-        
-stage('Docker Build') {
-    steps {
-        script {
-            dockerImage = docker.build(
-                "chaitrasrinivas2006/simple-calculator:${BUILD_NUMBER}"
-            )
-        }
-    }
-}
 
-stage('Docker Hub Push') {
-    steps {
-        script {
-            docker.withRegistry(
-                'https://index.docker.io/v1/',
-                'dockerhub-credentials'
-            ) {
-                dockerImage.push()
-                dockerImage.push('latest')
+        stage('Docker Build') {
+            steps {
+                script {
+                    dockerImage = docker.build(
+                        "chaitrasrinivas2006/simple-calculator:${BUILD_NUMBER}"
+                    )
+                }
+            }
+        }
+
+        stage('Docker Hub Push') {
+            steps {
+                script {
+                    docker.withRegistry(
+                        'https://index.docker.io/v1/',
+                        'dockerhub-credentials'
+                    ) {
+                        dockerImage.push()
+                        dockerImage.push('latest')
+                    }
+                }
             }
         }
     }
-}
-
 
     post {
         success {
-            echo 'Build and SonarQube analysis completed!'
+            echo 'Pipeline completed successfully!'
         }
         failure {
             echo 'Pipeline failed. Check Console Output.'
