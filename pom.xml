@@ -15,7 +15,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <sonar.projectKey>simple-calculator</sonar.projectKey>
+        <sonar.projectKey>simplecalculator</sonar.projectKey>
         <sonar.projectName>Simple Calculator</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
     </properties>
